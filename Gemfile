@@ -43,6 +43,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 gem "faraday", "~> 2.9"
+gem "clerk-sdk-ruby", require: "clerk"
 
 group :development, :test do
   gem "rspec-rails", "~> 6.1"

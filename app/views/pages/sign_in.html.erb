@@ -1,0 +1,11 @@
+<div id="clerk-sign-in"></div>
+
+<script>
+  window.addEventListener("load", function() {
+    if (window.Clerk) {
+      window.Clerk.load().then(function() {
+        window.Clerk.mountSignIn(document.getElementById("clerk-sign-in"));
+      });
+    }
+  });
+</script>
