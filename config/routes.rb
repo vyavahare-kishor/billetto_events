@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  mount RailsEventStore::Browser => "/res" if Rails.env.development?
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -11,7 +12,10 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "events#index"
-  resources :events, only: [ :index ]
+  resources :events, only: [ :index ] do
+    resources :votes, only: [ :create ]
+  end
+
   get "/sign-in",  to: "pages#sign_in"
   get "/sign-up",  to: "pages#sign_up"
 end
