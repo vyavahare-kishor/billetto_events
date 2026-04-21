@@ -35,7 +35,7 @@ RSpec.describe VotesController, type: :controller do
     it "publishes an EventDownvoted event" do
       post :create, params: { event_id: event.id, type: "down" }
       last = event_store.read.stream("Event$#{event.id}").last
-      expect(last).to be_a(EventDownvoted)
+      expect(last).to be_a(Voting::Events::EventDownvoted)
     end
 
     it "stores the user_id in the event data" do

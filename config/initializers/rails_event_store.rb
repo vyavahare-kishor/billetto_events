@@ -19,11 +19,14 @@ Rails.configuration.to_prepare do
     store.subscribe_to_all_events(RailsEventStore::LinkByEventType.new)
     store.subscribe_to_all_events(RailsEventStore::LinkByCorrelationId.new)
     store.subscribe_to_all_events(RailsEventStore::LinkByCausationId.new)
+    store.subscribe(
+      Voting::Subscribers::UpdateVoteCount.new,
+      to: [ Voting::Events::EventUpvoted, Voting::Events::EventDownvoted ]
+    )
   end
 
   # Register command handlers below
-  # Rails.configuration.command_bus.tap do |bus|
-  #   bus.register(PrintInvoice, Invoicing::OnPrint.new)
-  #   bus.register(SubmitOrder, ->(cmd) { Ordering::OnSubmitOrder.new.call(cmd) })
-  # end
+  Rails.configuration.command_bus.tap do |bus|
+    bus.register(Voting::Commands::CastVote, Voting::CommandHandlers::OnCastVote.new)
+  end
 end

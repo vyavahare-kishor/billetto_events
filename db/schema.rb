@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_20_230203) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_21_000100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -63,5 +63,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_20_230203) do
     t.index ["state"], name: "index_events_on_state"
   end
 
+  create_table "vote_counts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "downvotes", default: 0, null: false
+    t.bigint "event_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "upvotes", default: 0, null: false
+    t.index ["event_id"], name: "index_vote_counts_on_event_id", unique: true
+  end
+
   add_foreign_key "event_store_events_in_streams", "event_store_events", column: "event_id", primary_key: "event_id"
+  add_foreign_key "vote_counts", "events"
 end
