@@ -46,7 +46,7 @@ gem "faraday", "~> 2.9"
 gem "clerk-sdk-ruby", require: "clerk"
 
 group :development, :test do
-  gem "rspec-rails", "~> 6.1"
+  gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails", "~> 6.4"
   gem "faker", "~> 3.3"
   gem "pry-rails"
