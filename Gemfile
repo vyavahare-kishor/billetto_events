@@ -68,4 +68,4 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
-gem "rails_event_store", "~> 2.18.0"
+gem "rails_event_store", "~> 2.19.2"
