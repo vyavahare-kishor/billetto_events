@@ -1,4 +1,4 @@
-# Billetto Events
+# Billetto Events Test
 
 A Rails application that fetches events from the Billetto API, displays them, and allows authenticated users to vote on events using Rails Event Store.
 
